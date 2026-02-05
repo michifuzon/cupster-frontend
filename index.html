@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cupster ☕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="top-bar">
+    <h1 class="logo">Cupster</h1>
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Buscar por productos"
+    />
+  </header>
+
+  <!-- CATEGORÍAS -->
+  <nav class="categories">
+    <button data-category="cafe">Café</button>
+    <button data-category="bebidas">Bebidas</button>
+    <button data-category="dulce">Dulce</button>
+    <button data-category="salado">Salado</button>
+  </nav>
+
+  <!-- INFO MESA -->
+  <section class="mesa-info">
+    <span>
+      Mesa <strong id="mesaNumero">12</strong> —
+      <strong id="estadoPedido">Armando pedido</strong>
+    </span>
+    <input 
+      type="text" 
+      id="nombreInput" 
+      placeholder="Tu nombre"
+    />
+  </section>
+
+  <!-- PRODUCTOS -->
+  <main id="productList" class="products">
+    <!-- JS inyecta productos -->
+  </main>
+
+  <!-- FOOTER PEDIDO -->
+  <footer class="pedido-bar">
+    <span id="totalItems">0 items</span>
+    <button id="verPedidoBtn">Ver pedido</button>
+  </footer>
+
+  <!-- MODAL VER PEDIDO -->
+  <div id="pedidoModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Pedido de la mesa</h2>
+
+      <div id="pedidoDetalle">
+        <!-- JS inyecta pedidos -->
+      </div>
+
+      <div class="modal-actions">
+        <button id="cerrarModalBtn">Cerrar</button>
+        <button id="confirmarPedidoBtn">Confirmar pedido</button>
+        <button id="verPagosBtn">Ver pagos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

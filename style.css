@@ -1,0 +1,198 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+/* BODY */
+body {
+  background-color: #faf8f6;
+  color: #2b1f1a;
+}
+
+/* HEADER */
+.top-bar {
+  padding: 16px;
+  background-color: #ffffff;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.top-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+}
+
+/* CATEGORÍAS */
+.categories {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.categories button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #c89b6a;
+  background: transparent;
+  color: #c89b6a;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background-color: #c89b6a;
+  color: white;
+}
+
+/* MESA */
+.mesa-info {
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.mesa-info input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+/* PRODUCTOS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.product-card h3 {
+  font-size: 15px;
+}
+
+.product-card span {
+  font-weight: bold;
+  color: #c89b6a;
+}
+
+.product-card button {
+  margin-top: auto;
+  padding: 8px;
+  border-radius: 12px;
+  border: none;
+  background-color: #2b1f1a;
+  color: white;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.pedido-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #e5e5e5;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pedido-bar button {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background-color: #c89b6a;
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+/* ======================
+   MODAL PEDIDO
+====================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-content h2 {
+  font-size: 20px;
+}
+
+.pedido-comensal {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.pedido-comensal strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+#cerrarModalBtn {
+  background: #eee;
+}
+
+#confirmarPedidoBtn {
+  background: #2b1f1a;
+  color: white;
+}

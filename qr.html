@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cupster · QRs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+  <h1>QRs de mesas</h1>
+
+  <div id="qrs"></div>
+
+  <script>
+    const API = "http://localhost:3000";
+    const mesas = [1,2,3,4,5,6,7,8,9,10,11,12];
+
+    const cont = document.getElementById("qrs");
+
+    mesas.forEach(async (id) => {
+      const res = await fetch(`${API}/mesa/${id}/qr`);
+      const data = await res.json();
+
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <h3>Mesa ${id}</h3>
+        <img src="${data.qr}" />
+        <p>${data.url}</p>
+        <hr>
+      `;
+      cont.appendChild(div);
+    });
+  </script>
+
+</body>
+</html>
